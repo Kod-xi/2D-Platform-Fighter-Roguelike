@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem.XR.Haptics;
 
 public class StateMachineRunner : MonoBehaviour
 {
@@ -10,6 +9,11 @@ public class StateMachineRunner : MonoBehaviour
     private StateContext stateContext;
     private State currentState;
     [SerializeField] private State[] attackStates;
+    [SerializeField] private State jumpState;
+
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private Vector2 groundCheckSize = new Vector2(0.8f, 0.1f);
+    [SerializeField] private LayerMask groundLayer;
 
     private void Awake()
     {
@@ -19,7 +23,6 @@ public class StateMachineRunner : MonoBehaviour
     private void Start()
     {
         currentState = stateMachine.initialState;
-        
         currentState.Enter(gameObject, stateContext);
     }
 
@@ -40,6 +43,12 @@ public class StateMachineRunner : MonoBehaviour
         currentState?.Tick(gameObject, stateContext);
     } 
 
+    private void FixedUpdate()
+    {
+        bool isGrounded = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer);
+        stateContext.State = isGrounded ? ActionableStates.Grounded : ActionableStates.Airborne;
+    }
+
     private void ChangeState(State requestedState)
     {
         currentState.Exit(gameObject, stateContext);
@@ -57,6 +66,13 @@ public class StateMachineRunner : MonoBehaviour
             ChangeState(attackState);
             return;
         }
+    }
+
+    public void RequestJump()
+    {
+        if(currentState is S_Jump) return;
+        if(stateContext.State != ActionableStates.Grounded) return;
+        ChangeState(jumpState);
     }
 
     public void SetIsDashing(bool isDashing)

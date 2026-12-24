@@ -5,7 +5,8 @@ public class T_JumpToIdle : Transition
 {
     public override bool ShouldTransition(GameObject owner, StateContext stateContext)
     { 
-        if(stateContext.State == ActionableStates.Grounded) return true;
+        Rigidbody2D rb = owner.GetComponent<Rigidbody2D>();
+        if(stateContext.State == ActionableStates.Grounded && rb.linearVelocityY <= .01f) return true;
         return false;
     }
 }

@@ -26,10 +26,7 @@ public class StateContext
         }
     }
 
-    public ActionableStates State
-    {
-        get => state;
-    }
+    public ActionableStates State{ get; set; } = ActionableStates.Grounded;
 
 
     // public void UpdateAttackTimer(float clipLength)
@@ -62,4 +59,4 @@ public class StateContext
     public float dashSpeed = 3f/13f;
 }
 
-public enum ActionableStates {Grounded, Airborn};
+public enum ActionableStates {Grounded, Airborne};

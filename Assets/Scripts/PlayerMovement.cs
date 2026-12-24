@@ -76,6 +76,12 @@ public class PlayerMovement : MonoBehaviour
         stateMachine.RequestAttack(Attack.Jab);
     }
 
+    public void  OnJump(InputValue input)
+    {
+        if(!input.isPressed) return;
+        stateMachine.RequestJump();
+    }
+
     private void CharacterLookDirection()
     {
         if(moveDir == 0) return;
