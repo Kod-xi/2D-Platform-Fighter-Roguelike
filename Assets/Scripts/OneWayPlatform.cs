@@ -1,32 +1,51 @@
 using UnityEngine;
-using UnityEngine.UIElements;
-using System.Collections.Generic;
 
 public class OneWayPlatform : MonoBehaviour
 {
-    Collider2D platformCollider;
+    private Collider2D platformCollider;
 
     void Start()
     {
-        platformCollider = GetComponent<Collider2D>();
+        Transform colliderTransform = transform.Find("PlatformCollider");
+
+        if (colliderTransform != null)
+        {
+            platformCollider = colliderTransform.GetComponent<Collider2D>();
+        }
+
+        if (platformCollider == null)
+        {
+            Debug.LogError("OneWayPlatform: Could not find PlatformCollider!");
+        }
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
-        foreach(GameObject f in LevelContext.fighters)
+        if (platformCollider == null || LevelContext.fighters == null)
+            return;
+        
+        foreach(GameObject fighter in LevelContext.fighters)
         {
-            Vector3 fPos = f.transform.position; 
-            Collider2D fCol = f.GetComponent<Collider2D>();
+            if(fighter == null) continue;
 
-            if(fPos.y < transform.position.y)
-            {
-                Physics2D.IgnoreCollision(platformCollider, fCol, true);
-            }
-            else
-            {
-                Physics2D.IgnoreCollision(platformCollider, fCol, false);
-            }
+            Collider2D fighterCollider = fighter.GetComponent<Collider2D>();
+            
+
+            if(fighterCollider == null) continue;
+            Debug.Log("Found Collider!!!");
+
+            bool isBelowPlatform =
+                fighterCollider.bounds.min.y <
+                platformCollider.bounds.max.y - 0.1f;
+
+            if(isBelowPlatform) Debug.Log("Fighter is below platform");
+                
+            Physics2D.IgnoreCollision(
+                platformCollider,
+                fighterCollider,
+                isBelowPlatform
+            );
+            
         }
     }
 }
