@@ -15,3 +15,4 @@ MonoBehaviour:
   initialState: {fileID: 11400000, guid: a50d8b7cc915d304fbb4a651c8f56c71, type: 2}
   transitions:
   - {fileID: 11400000, guid: 5ad1b0383c4183b4385dfc822ecbc6bd, type: 2}
+  - {fileID: 11400000, guid: f2a37bc74e0763e469ddbbfbe89ddb18, type: 2}

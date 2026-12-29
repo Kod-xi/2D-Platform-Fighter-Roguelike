@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class StateMachineRunner : MonoBehaviour
@@ -11,9 +12,9 @@ public class StateMachineRunner : MonoBehaviour
     [SerializeField] private State[] attackStates;
     [SerializeField] private State jumpState;
 
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private Vector2 groundCheckSize = new Vector2(0.8f, 0.1f);
-    [SerializeField] private LayerMask groundLayer;
+    private bool isGrounded;
+    [SerializeField] private FighterGroundCheck fighterGroundCheck;
+
 
     private void Awake()
     {
@@ -45,12 +46,14 @@ public class StateMachineRunner : MonoBehaviour
 
     private void FixedUpdate()
     {
-        bool isGrounded = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer);
+        isGrounded = fighterGroundCheck.IsTouchingGround;
+
         stateContext.State = isGrounded ? ActionableStates.Grounded : ActionableStates.Airborne;
     }
 
     private void ChangeState(State requestedState)
     {
+        if (TryGetComponent(out HitboxController hitboxes)) hitboxes.EndHit();
         currentState.Exit(gameObject, stateContext);
         currentState = requestedState;
         currentState.Enter(gameObject, stateContext);
@@ -70,6 +73,7 @@ public class StateMachineRunner : MonoBehaviour
 
     public void RequestJump()
     {
+        if (attackStates.Contains(currentState)) return;
         if(currentState is S_Jump) return;
         if(stateContext.State != ActionableStates.Grounded) return;
         ChangeState(jumpState);

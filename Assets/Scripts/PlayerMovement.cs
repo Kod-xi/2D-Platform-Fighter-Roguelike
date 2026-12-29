@@ -76,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
         stateMachine.RequestAttack(Attack.Jab);
     }
 
-    public void  OnJump(InputValue input)
+    public void OnJump(InputValue input)
     {
         if(!input.isPressed) return;
         stateMachine.RequestJump();
