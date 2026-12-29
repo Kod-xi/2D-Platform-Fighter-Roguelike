@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class LevelContext : MonoBehaviour
 {
-    public static List<GameObject> fighters = new List<GameObject>();
+    [SerializeField] public static List<GameObject> fighters = new List<GameObject>();
 
     void Awake()
     {
-
-        foreach(GameObject f in GameObject.FindGameObjectsWithTag("Fighter"))
+        fighters.Clear();
+        foreach(GameObject f in GameObject.FindGameObjectsWithTag("FighterCollider"))
         {
             fighters.Add(f);
-            Debug.Log(fighters.ToString());
+            Debug.Log(fighters.Count);
         }
         
     }

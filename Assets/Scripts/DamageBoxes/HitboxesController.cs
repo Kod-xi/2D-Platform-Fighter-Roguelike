@@ -23,10 +23,20 @@ public class HitboxController : MonoBehaviour
     {
         active = Array.Find(groups, g => g.attack == (Attack)attack);
         alreadyHit.Clear();
+        if (active == null)
+        {
+            Debug.LogWarning($"No hit group set up for {(Attack)attack}");
+            return;
+        }
+
+        Debug.Log($"{active.attack} is starting");
     }
  
     public void EndHit()
-    {
+    {   
+        if (active == null) return;
+
+        Debug.Log($"{active.attack} is ending");
         active = null;
     }
  
