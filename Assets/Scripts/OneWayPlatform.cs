@@ -2,21 +2,11 @@ using UnityEngine;
 
 public class OneWayPlatform : MonoBehaviour
 {
-    private Collider2D platformCollider;
+    [SerializeField] private Collider2D platformCollider;
 
     void Start()
     {
-        Transform colliderTransform = transform.Find("PlatformCollider");
-
-        if (colliderTransform != null)
-        {
-            platformCollider = colliderTransform.GetComponent<Collider2D>();
-        }
-
-        if (platformCollider == null)
-        {
-            Debug.LogError("OneWayPlatform: Could not find PlatformCollider!");
-        }
+        
     }
 
     void LateUpdate()
