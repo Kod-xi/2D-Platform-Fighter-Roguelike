@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class PlacementZone : MonoBehaviour
 {
-    public ZoneType zoneType;
+    [SerializeField] public ZoneType zoneType;
+    [SerializeField] private bool shoulDrawGizmo = true;
+    
 
     private BoxCollider2D box;
 
@@ -27,6 +29,8 @@ public class PlacementZone : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        if(!shoulDrawGizmo) return;
+
         BoxCollider2D col = GetComponent<BoxCollider2D>();
 
         if (col == null) return;
