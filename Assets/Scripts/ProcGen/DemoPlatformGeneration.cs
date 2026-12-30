@@ -3,34 +3,49 @@ using System.Collections.Generic;
 
 public class DemoPlatformGeneration : MonoBehaviour
 {
-    [SerializeField] private GameObject platformPrefab;
+    [SerializeField] private bool shouldGenerate = false;
+    [SerializeField] private List<GameObject> platformPrefabs;
     [SerializeField] private List<PlacementZone> zones;
     [SerializeField] private int platformCount = 8;
 
     // public Vector2 platformSize = new Vector2(2f, 0.5f);
 
-    public void Start()
+    public void Update()
     {
-        GenerateLevel();
+        if(shouldGenerate) GenerateLevel();
     }
 
     public void GenerateLevel()
     {
+        shouldGenerate = false;
+
+        if (platformPrefabs == null || platformPrefabs.Count == 0)
+        {
+            Debug.LogError("No platform prefabs assigned!");
+            return;
+        }
+
         List<PlacementZone> activeZones = new(zones);
         List<Bounds> placedBodies = new();
-
-        BoxCollider2D prefabBody = platformPrefab.transform.Find("PlatformCollider").GetComponent<BoxCollider2D>();
-        Vector2 size = Vector2.Scale(prefabBody.size, prefabBody.transform.lossyScale);
 
         short generated = 0;
         short attempts = 0;
 
-        while (generated < platformCount && attempts < 100)
+        while (generated < platformCount && attempts < 500)
         {
             attempts++;
 
+            GameObject selectedPrefab = platformPrefabs[Random.Range(0, platformPrefabs.Count)];
+
+            if(selectedPrefab == null) continue;
+
+            BoxCollider2D prefabBody = selectedPrefab.transform.Find("PlatformSprite").transform.Find("PlatformCollider").GetComponent<BoxCollider2D>();
+            Vector2 size = Vector2.Scale(prefabBody.size, prefabBody.transform.lossyScale);
+
+
             List<PlacementZone> allowZones = 
-                zones.FindAll(z =>z.zoneType == ZoneType.Allow);
+                activeZones.FindAll(z =>z.zoneType == ZoneType.Allow);
+            Debug.Log($"{allowZones.Count} allowzones in the list");
             if (allowZones.Count == 0) break;
 
             Bounds area = allowZones[Random.Range(0, allowZones.Count)].ZoneBounds;
@@ -40,12 +55,12 @@ public class DemoPlatformGeneration : MonoBehaviour
                 Random.Range(area.min.y + size.y / 2, area.max.y - size.y / 2)
             );
 
-            if (ZoneValidator.IsValidPlacement(position, size, activeZones)) continue;
+            if (!ZoneValidator.IsValidPlacement(position, size, activeZones)) continue;
 
             Bounds body = new Bounds(position, size);
             if(placedBodies.Exists(b => b.Intersects(body))) continue;
 
-            GameObject platform = Instantiate(platformPrefab, position, Quaternion.identity);
+            GameObject platform = Instantiate(selectedPrefab, position, Quaternion.identity);
             PlacementZone[] newZones = platform.GetComponentsInChildren<PlacementZone>();
 
             if(CoversAny(newZones, placedBodies))
