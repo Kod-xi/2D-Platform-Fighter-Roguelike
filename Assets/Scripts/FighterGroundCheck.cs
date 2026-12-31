@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Collider2D))]
 public class FighterGroundCheck : MonoBehaviour
 {
   private bool isTouchingGround;
@@ -28,8 +29,6 @@ public class FighterGroundCheck : MonoBehaviour
   {
     if (collision.gameObject.layer != LayerMask.NameToLayer("Ground")) return;
     isTouchingGround = false;
-    Debug.Log("Player is not Grounded!!!!");
+    // Debug.Log("Player is not Grounded!!!!");
   }
-
-
 }

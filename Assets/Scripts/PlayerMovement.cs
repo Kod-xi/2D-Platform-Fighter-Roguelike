@@ -34,16 +34,23 @@ public class PlayerMovement : MonoBehaviour
         Move();
     }
 
-    private void Update()
-    {
-        
-    }
-
     public void OnMove(InputValue input)
     {
-        moveDir = input.Get<Vector2>().x;
-        vertInput = input.Get<Vector2>().y;
+        SetMove(input.Get<Vector2>());
+    }
+
+    public void SetMove(Vector2 input)
+    {
+        moveDir = input.x;
+        vertInput = input.y;
         stateMachine.SetPlayerInputDir(moveDir);
+    }
+
+    public void Face(float direction)
+    {
+        if (direction == 0) return;
+        transform.localScale = new Vector3(Mathf.Sign(direction), 1, 1);
+        stateMachine.SetPlayerInputDir(direction);
     }
 
     private void Move()
@@ -57,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnAttack(InputValue input)
     {
-        if(!input.isPressed) return;
+        if(!input.isPressed || !isMovementEnabled) return;
         if(vertInput > .1) 
         {
             stateMachine.RequestAttack(Attack.Up);
@@ -101,6 +108,7 @@ public class PlayerMovement : MonoBehaviour
     public void DisableMovement()
     {
         isMovementEnabled = false;
+        currentSpeed = 0f;
     }
 }
 

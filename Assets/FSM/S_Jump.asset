@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aba809daabedff4691825f72eb404cd, type: 3}
   m_Name: S_Jump
   m_EditorClassIdentifier: Assembly-CSharp::S_Jump
-  jumpSpeed: 9
+  jumpSpeed: 20

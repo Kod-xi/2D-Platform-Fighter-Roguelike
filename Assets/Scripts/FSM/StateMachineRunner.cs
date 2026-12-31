@@ -11,6 +11,10 @@ public class StateMachineRunner : MonoBehaviour
     private State currentState;
     [SerializeField] private State[] attackStates;
     [SerializeField] private State jumpState;
+    public bool IsAttacking
+    {
+        get => attackStates.Contains(currentState);
+    } 
 
     private bool isGrounded;
     [SerializeField] private FighterGroundCheck fighterGroundCheck;
