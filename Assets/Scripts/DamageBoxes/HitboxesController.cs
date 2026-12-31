@@ -9,7 +9,13 @@ public class HitboxController : MonoBehaviour
     {
         public Attack attack;
         public Transform root;
-        public int damage = 5;
+        public float damage = 5;
+
+        public float baseKnockback = 4f;
+        public float knockbackGrowth = 5f;
+
+        [Range(-90f, 90f)]
+        public float launchAngle = 45f;
     }
  
     [SerializeField] private HitGroup[] groups;
@@ -50,6 +56,7 @@ public class HitboxController : MonoBehaviour
  
         foreach (Collider2D hitbox in active.root.GetComponentsInChildren<Collider2D>())
         {
+            results.Clear();
             hitbox.Overlap(filter, results);
  
             foreach (Collider2D other in results)
@@ -58,7 +65,15 @@ public class HitboxController : MonoBehaviour
                 if (other.transform.root == transform.root) continue;
                 if (!alreadyHit.Add(hurtbox)) continue;
  
-                hurtbox.TakeHit(active.damage);
+                float facingDirection = transform.root.localScale.x >= 0 ? 1f : -1f;
+
+                hurtbox.TakeHit(
+                    active.damage,
+                    active.baseKnockback,
+                    active.knockbackGrowth,
+                    active.launchAngle,
+                    facingDirection
+                );
             }
         }
     }
