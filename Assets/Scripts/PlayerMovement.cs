@@ -110,6 +110,11 @@ public class PlayerMovement : MonoBehaviour
         isMovementEnabled = false;
         currentSpeed = 0f;
     }
+
+    public void ResetMovementSpeed()
+    {
+        currentSpeed = 0f;
+    }
 }
 
 public enum Attack {Passive, Jab, Forward, Up, Down}

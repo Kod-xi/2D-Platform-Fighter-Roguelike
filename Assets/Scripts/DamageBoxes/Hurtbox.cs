@@ -67,6 +67,11 @@ public class Hurtbox : MonoBehaviour
 
       Debug.Log($"Knockback: {knockback}, Direction: {direction}");
     }
+
+    public void ResetDamage()
+    {
+        damageTaken = 0;
+    }
  
     private IEnumerator Flash()
     {
